@@ -1,0 +1,864 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+--blue:#1a73e8;--blue-d:#0d5cbf;--purple:#6c47ff;--purple-l:#ede9ff;
+--bg:#f0f4ff;--card:#fff;--text:#1a1f36;--muted:#6b7280;--border:#e5e7eb;
+--green:#10b981;--red:#ef4444;--amber:#f59e0b;--grad:linear-gradient(135deg,#1a73e8,#6c47ff);
+}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:600px}
+.screen{display:none}
+.screen.show{display:block}
+.screen.flex-show{display:flex}
+
+/* SPLASH */
+#splash{background:var(--grad);min-height:600px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative}
+.sp-logo{width:84px;height:84px;background:#fff;border-radius:22px;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:800;font-size:26px;color:var(--blue);margin-bottom:18px;animation:logopulse 2s ease-in-out infinite}
+@keyframes logopulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+.sp-title{font-family:'Syne',sans-serif;font-weight:800;font-size:24px;color:#fff;letter-spacing:1px;margin-bottom:4px}
+.sp-sub{font-size:12px;color:rgba(255,255,255,.65);letter-spacing:3px;margin-bottom:40px}
+.sp-dots{display:flex;gap:9px}
+.sp-dots span{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.35);animation:dotpop 1.4s ease-in-out infinite}
+.sp-dots span:nth-child(2){animation-delay:.22s}.sp-dots span:nth-child(3){animation-delay:.44s}
+@keyframes dotpop{0%,60%,100%{transform:scale(1);opacity:.35}30%{transform:scale(1.4);opacity:1}}
+.sp-slogan{position:absolute;bottom:28px;font-size:12px;color:rgba(255,255,255,.5);letter-spacing:2.5px}
+.sp-logo img{width:84px;height:84px;}
+/* TOPBAR */
+.topbar{background:var(--grad);height:54px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;color:#fff;flex-shrink:0}
+.topbar-brand{font-family:'Syne',sans-serif;font-weight:800;font-size:15px;letter-spacing:.5px}
+.top-actions{display:flex;align-items:center;gap:8px}
+.tbtn{background:rgba(255,255,255,.2);border:none;color:#fff;border-radius:8px;padding:5px 11px;cursor:pointer;font-size:12px;font-family:'DM Sans',sans-serif;font-weight:500}
+.tbtn:hover{background:rgba(255,255,255,.32)}
+.mode-pill{font-size:11px;background:rgba(255,255,255,.2);padding:3px 10px;border-radius:20px}
+.notif-badge{background:#ef4444;color:#fff;border-radius:10px;font-size:9px;padding:1px 5px;margin-left:3px;vertical-align:top}
+
+/* LAYOUT */
+.app-body{display:flex;height:calc(600px - 54px)}
+.sidebar{width:196px;background:#fff;border-right:1px solid var(--border);padding:12px 0;overflow-y:auto;flex-shrink:0}
+.sec-label{font-size:10px;font-weight:700;color:var(--muted);letter-spacing:1px;padding:10px 18px 5px;text-transform:uppercase}
+.nav-item{display:flex;align-items:center;gap:9px;padding:9px 18px;cursor:pointer;font-size:13px;color:var(--muted);border-left:3px solid transparent;transition:all .15s;font-weight:500}
+.nav-item:hover{background:#f5f7ff;color:var(--blue)}
+.nav-item.active{background:#ede9ff;color:var(--purple);border-left-color:var(--purple)}
+.nav-item i{font-size:15px}
+.main{flex:1;overflow-y:auto;padding:18px}
+
+/* CARDS & GRIDS */
+.card{background:var(--card);border-radius:14px;border:1px solid var(--border);padding:16px;margin-bottom:12px}
+.card-title{font-family:'Syne',sans-serif;font-weight:700;font-size:14px;margin-bottom:12px;color:var(--text)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-bottom:12px}
+
+/* STAT */
+.stat{border-radius:12px;padding:13px;color:#fff;display:flex;flex-direction:column;gap:3px}
+.stat-num{font-family:'Syne',sans-serif;font-size:26px;font-weight:800;line-height:1}
+.stat-lbl{font-size:11px;opacity:.85;font-weight:500}
+.s-blue{background:linear-gradient(135deg,#1a73e8,#4f98f0)}
+.s-red{background:linear-gradient(135deg,#ef4444,#f87171)}
+.s-green{background:linear-gradient(135deg,#10b981,#34d399)}
+.s-amber{background:linear-gradient(135deg,#f59e0b,#fbbf24)}
+.s-purple{background:linear-gradient(135deg,#6c47ff,#a78bfa)}
+
+/* TABLE */
+.tbl-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th{padding:7px 9px;background:#f8fafc;color:var(--muted);font-weight:600;font-size:11px;text-align:left;border-bottom:1px solid var(--border);white-space:nowrap}
+td{padding:8px 9px;border-bottom:1px solid #f1f5f9;vertical-align:middle}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:#fafbff}
+
+/* PILLS */
+.pill{display:inline-block;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:600}
+.p-green{background:#d1fae5;color:#065f46}.p-red{background:#fee2e2;color:#991b1b}
+.p-blue{background:#dbeafe;color:#1e40af}.p-amber{background:#fef3c7;color:#92400e}
+.p-purple{background:#ede9ff;color:#5b21b6}.p-gray{background:#f3f4f6;color:#4b5563}
+
+/* AVATAR */
+.av{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff;flex-shrink:0}
+
+/* FORM */
+.frow{margin-bottom:11px}
+.flabel{font-size:10px;font-weight:700;color:var(--muted);letter-spacing:.5px;text-transform:uppercase;display:block;margin-bottom:4px}
+.finput,.fselect{width:100%;border:1.5px solid var(--border);border-radius:8px;padding:8px 11px;font-size:13px;font-family:'DM Sans',sans-serif;color:var(--text);background:#fff;outline:none;transition:border-color .2s}
+.finput:focus,.fselect:focus{border-color:var(--blue)}
+.btn-pri{background:var(--grad);color:#fff;border:none;border-radius:9px;padding:9px 20px;font-size:13px;font-weight:600;font-family:'DM Sans',sans-serif;cursor:pointer;transition:opacity .2s}
+.btn-pri:hover{opacity:.9}
+.btn-out{background:transparent;color:var(--purple);border:1.5px solid var(--purple);border-radius:8px;padding:6px 14px;font-size:11px;font-weight:600;font-family:'DM Sans',sans-serif;cursor:pointer;transition:all .2s}
+.btn-out:hover{background:var(--purple-l)}
+.btn-sm{padding:4px 9px;font-size:10px;border-radius:6px}
+
+/* TABS */
+.tabs{display:flex;gap:4px;background:#f1f5f9;border-radius:9px;padding:4px;margin-bottom:14px}
+.tab{flex:1;text-align:center;padding:6px;border-radius:6px;cursor:pointer;font-size:12px;font-weight:600;color:var(--muted);transition:all .2s}
+.tab.active{background:#fff;color:var(--blue);box-shadow:0 1px 3px rgba(0,0,0,.1)}
+
+/* ATTENDANCE CIRCLE */
+.att-circ{position:relative;width:90px;height:90px;flex-shrink:0}
+.att-circ svg{transform:rotate(-90deg)}
+.att-circ-txt{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.att-pct-big{font-family:'Syne',sans-serif;font-size:19px;font-weight:800;color:var(--blue);line-height:1}
+.att-pct-sub{font-size:9px;color:var(--muted);font-weight:500}
+
+/* PBAR */
+.pbar{background:#f1f5f9;border-radius:99px;height:5px;overflow:hidden;margin-top:3px}
+.pbar-fill{height:100%;border-radius:99px;background:var(--grad);transition:width .7s ease}
+
+/* NOTIF */
+.notif-item{display:flex;align-items:flex-start;gap:9px;padding:9px 11px;border-radius:9px;background:#f8fafc;border:1px solid var(--border);margin-bottom:7px}
+.notif-ico{width:32px;height:32px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+
+/* CALENDAR */
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-top:7px}
+.cal-hd{text-align:center;font-size:10px;font-weight:600;color:var(--muted);padding:3px 0}
+.cal-cell{aspect-ratio:1;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500}
+.cal-present{background:#d1fae5;color:#065f46}
+.cal-absent{background:#fee2e2;color:#991b1b}
+.cal-today{background:var(--blue);color:#fff;font-weight:700}
+.cal-empty{background:transparent;color:var(--border)}
+
+/* FEE ALERT */
+.fee-alert{background:#fffbeb;border:1px solid #fbbf24;border-radius:12px;padding:12px 14px;display:flex;align-items:center;gap:10px;margin-bottom:12px}
+
+/* LOGIN */
+.login-wrap{min-height:600px;display:flex;align-items:center;justify-content:center;background:var(--bg)}
+.login-card{background:#fff;border-radius:20px;border:1px solid var(--border);padding:28px;width:330px}
+.login-logo{background:var(--grad);border-radius:13px;width:48px;height:48px;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:800;font-size:17px;color:#fff;margin-bottom:14px}
+.login-logo img{ width: 48px; height:48px;}
+/* REG */
+.reg-wrap{min-height:600px;background:var(--bg);padding:18px;display:flex;align-items:flex-start;justify-content:center}
+.reg-card{background:#fff;border-radius:18px;border:1px solid var(--border);padding:24px;width:420px;max-width:100%}
+
+/* QR */
+.qr-box{border:2px dashed var(--border);border-radius:14px;padding:20px;text-align:center;cursor:pointer;transition:border-color .2s}
+.qr-box:hover{border-color:var(--blue)}
+.qr-grid{width:100px;height:100px;margin:0 auto 10px;background:#fff;padding:6px;border-radius:6px;display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
+.qr-px{border-radius:2px}
+
+/* MODAL OVERLAY */
+.overlay{min-height:400px;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;border-radius:14px;padding:20px}
+.modal{background:#fff;border-radius:16px;padding:22px;width:340px;max-width:100%}
+
+/* PENDING BADGE */
+.pending-dot{width:8px;height:8px;border-radius:50%;background:var(--amber);display:inline-block;margin-right:4px}
+
+[data-sec]{display:none}
+[data-sec].active{display:block}
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-thumb{background:#cbd5e1;border-radius:4px}
+</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/tabler-icons.min.css">
+
+<!-- SPLASH -->
+<div id="scr-splash" class="screen show">
+  <div id="splash">
+    <div class="sp-logo">
+      <img src="roy logo.png">
+    </div>
+    <div class="sp-title">ROY INFOTECH</div>
+    <div class="sp-sub">ATTENDANCE APP</div>
+    <div class="sp-dots"><span></span><span></span><span></span></div>
+    <div class="sp-slogan">Learn • Practice • Grow</div>
+  </div>
+</div>
+
+<!-- LOGIN -->
+<div id="scr-login" class="screen">
+  <div class="login-wrap">
+    <div class="login-card">
+      <div class="login-logo">
+        <img src="roy logo.png">
+      </div>
+      <div style="font-family:'Syne',sans-serif;font-weight:800;font-size:19px;margin-bottom:3px">Welcome Back</div>
+      <div style="font-size:12px;color:var(--muted);margin-bottom:18px">ROY INFOTECH Attendance System</div>
+      <div class="tabs" id="ltabs">
+        <div class="tab active" onclick="setLTab('student')">Student</div>
+        <div class="tab" onclick="setLTab('admin')">Admin</div>
+      </div>
+      <div id="login-hint" style="font-size:11px;color:var(--muted);background:#f8fafc;border-radius:8px;padding:8px 10px;margin-bottom:12px;line-height:1.5">
+        <strong>Demo:</strong> Admin → <code>admin@royinfotech.in</code> / <code>admin123</code><br>
+        Student → use email you registered with
+      </div>
+      <div class="frow"><label class="flabel">Email / Mobile</label><input class="finput" id="li-email" placeholder="Enter email or mobile"></div>
+      <div class="frow"><label class="flabel">Password</label><input class="finput" type="password" id="li-pass" placeholder="Enter password"></div>
+      <div id="login-err" style="display:none;color:var(--red);font-size:12px;margin-bottom:10px;background:#fee2e2;padding:8px 10px;border-radius:7px"></div>
+      <div style="text-align:right;font-size:11px;color:var(--blue);cursor:pointer;margin-bottom:14px">Forgot password?</div>
+      <button class="btn-pri" style="width:100%;margin-bottom:10px" onclick="doLogin()">Sign In</button>
+      <div style="text-align:center;font-size:12px;color:var(--muted)">New student? <span style="color:var(--blue);cursor:pointer;font-weight:600" onclick="goReg()">Register here</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- REGISTER -->
+<div id="scr-reg" class="screen">
+  <div class="reg-wrap">
+    <div class="reg-card">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:18px">
+        <div class="login-logo" style="width:38px;height:38px;font-size:13px;flex-shrink:0;margin:0">RI</div>
+        <div><div style="font-family:'Syne',sans-serif;font-weight:800;font-size:16px">Student Registration</div><div style="font-size:11px;color:var(--muted)">ROY INFOTECH Coaching</div></div>
+        <button class="btn-out btn-sm" style="margin-left:auto" onclick="goLogin()"><i class="ti ti-arrow-left"></i> Login</button>
+      </div>
+      <div class="g2">
+        <div class="frow"><label class="flabel">Full Name *</label><input class="finput" id="r-name" placeholder="Ravi Kumar"></div>
+        <div class="frow"><label class="flabel">Father Name *</label><input class="finput" id="r-father" placeholder="Ramesh Kumar"></div>
+        <div class="frow"><label class="flabel">Mobile *</label><input class="finput" id="r-mobile" placeholder="9876543210"></div>
+        <div class="frow"><label class="flabel">Email *</label><input class="finput" id="r-email" placeholder="ravi@email.com"></div>
+        <div class="frow"><label class="flabel">Date of Birth</label><input class="finput" type="date" id="r-dob"></div>
+        <div class="frow"><label class="flabel">Gender</label>
+          <select class="fselect" id="r-gender"><option value="">Select</option><option>Male</option><option>Female</option><option>Other</option></select></div>
+        <div class="frow"><label class="flabel">Course *</label>
+          <select class="fselect" id="r-course"><option value="">Select Course</option><option>ADCA</option><option>DCA</option><option>ADCA+</option><option>TALLY</option><option>DTP</option><option>HTML</option><option>CSS</option><option>JS</option><option>MIS</option><option>CYBERCAFE</option><option>TYPING</option><option>OTHER</option></select></div>
+        <div class="frow"><label class="flabel">Time Slot *</label>
+          <select class="fselect" id="r-slot"><option value="">Select Slot</option><option>07:00 AM</option><option>08:00 AM</option><option>09:00 AM</option><option>10:00 AM</option><option>11:00 AM</option><option>12:00 PM</option><option>01:00 PM</option><option>02:00 PM</option><option>03:00 PM</option><option>04:00 PM</option><option>05:00 PM</option><option>06:00 PM</option></select></div>
+      </div>
+      <div class="frow"><label class="flabel">Address</label><input class="finput" id="r-addr" placeholder="Full address, City, PIN"></div>
+      <div class="g2">
+        <div class="frow"><label class="flabel">Password *</label><input class="finput" type="password" id="r-pass" placeholder="Create password"></div>
+        <div class="frow"><label class="flabel">Confirm Password *</label><input class="finput" type="password" id="r-pass2" placeholder="Repeat password"></div>
+      </div>
+      <div id="reg-err" style="display:none;color:var(--red);font-size:12px;background:#fee2e2;padding:8px 10px;border-radius:7px;margin-bottom:10px"></div>
+      <div id="reg-ok" style="display:none;color:#065f46;font-size:12px;background:#d1fae5;padding:8px 10px;border-radius:7px;margin-bottom:10px"></div>
+      <button class="btn-pri" style="width:100%" onclick="doRegister()"><i class="ti ti-user-plus"></i> Register &amp; Submit</button>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN APP -->
+<div id="scr-app" class="screen">
+  <div class="topbar">
+    <div class="topbar-brand">ROY INFOTECH</div>
+    <div class="top-actions">
+      <span class="mode-pill" id="mode-lbl">Student Mode</span>
+      <button class="tbtn" onclick="showSec('s-notifications')"><i class="ti ti-bell"></i><span class="notif-badge" id="nb">3</span></button>
+      <button class="tbtn" onclick="doLogout()"><i class="ti ti-logout"></i> Logout</button>
+    </div>
+  </div>
+  <div class="app-body">
+    <div class="sidebar" id="sidebar">
+      <div class="sec-label">Main</div>
+      <div class="nav-item active" id="nav-s-dashboard" onclick="showSec('s-dashboard')"><i class="ti ti-home"></i>Dashboard</div>
+      <div class="nav-item" id="nav-s-attendance" onclick="showSec('s-attendance')"><i class="ti ti-calendar-check"></i>Attendance</div>
+      <div class="nav-item" id="nav-s-reports" onclick="showSec('s-reports')"><i class="ti ti-chart-bar"></i>Reports</div>
+      <div class="nav-item" id="nav-s-profile" onclick="showSec('s-profile')"><i class="ti ti-user"></i>Profile</div>
+      <div class="nav-item" id="nav-s-notifications" onclick="showSec('s-notifications')"><i class="ti ti-bell"></i>Notifications</div>
+      <div id="admin-nav" style="display:none">
+        <div class="sec-label">Admin Panel</div>
+        <div class="nav-item" id="nav-a-dashboard" onclick="showSec('a-dashboard')"><i class="ti ti-layout-dashboard"></i>Overview</div>
+        <div class="nav-item" id="nav-a-students" onclick="showSec('a-students')"><i class="ti ti-users"></i>Students</div>
+        <div class="nav-item" id="nav-a-attendance" onclick="showSec('a-attendance')"><i class="ti ti-calendar-stats"></i>Attendance</div>
+        <div class="nav-item" id="nav-a-fees" onclick="showSec('a-fees')"><i class="ti ti-credit-card"></i>Fees</div>
+        <div class="nav-item" id="nav-a-notify" onclick="showSec('a-notify')"><i class="ti ti-speakerphone"></i>Notify</div>
+        <div class="nav-item" id="nav-a-pending" onclick="showSec('a-pending')"><i class="ti ti-clock"></i>Pending <span id="pending-cnt" class="pill p-amber" style="font-size:9px;padding:1px 5px;margin-left:4px">0</span></div>
+      </div>
+    </div>
+    <div class="main" id="main">
+
+      <!-- STUDENT DASHBOARD -->
+      <div data-sec="s-dashboard" class="active">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:8px">
+          <div>
+            <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:17px" id="dash-greet">Good Morning!</div>
+            <div style="font-size:12px;color:var(--muted)" id="dash-sub">Loading...</div>
+          </div>
+          <button class="btn-pri" onclick="markAttendance()" id="att-main-btn" style="font-size:12px;padding:7px 14px"><i class="ti ti-check"></i> Mark Present</button>
+        </div>
+        <div id="fee-alert-box" class="fee-alert" style="display:none">
+          <i class="ti ti-alert-circle" style="font-size:20px;color:var(--amber);flex-shrink:0"></i>
+          <div><div style="font-weight:600;font-size:12px;color:#92400e">Fee Reminder</div><div style="font-size:11px;color:#a16207" id="fee-alert-txt"></div></div>
+        </div>
+        <div class="g4">
+          <div class="stat s-blue"><div class="stat-num" id="d-present">0</div><div class="stat-lbl">Present Days</div></div>
+          <div class="stat s-red"><div class="stat-num" id="d-absent">0</div><div class="stat-lbl">Absent Days</div></div>
+          <div class="stat s-green"><div class="stat-num" id="d-pct">0%</div><div class="stat-lbl">Attendance</div></div>
+          <div class="stat s-purple"><div class="stat-num" id="d-total">0</div><div class="stat-lbl">Total Classes</div></div>
+        </div>
+        <div class="g2">
+          <div class="card">
+            <div class="card-title">Attendance Overview</div>
+            <div style="display:flex;align-items:center;gap:14px">
+              <div class="att-circ">
+                <svg width="90" height="90" viewBox="0 0 90 90">
+                  <circle cx="45" cy="45" r="36" fill="none" stroke="#f1f5f9" stroke-width="9"/>
+                  <circle cx="45" cy="45" r="36" fill="none" stroke="#1a73e8" stroke-width="9" stroke-linecap="round" id="att-ring" stroke-dasharray="0 226"/>
+                </svg>
+                <div class="att-circ-txt"><div class="att-pct-big" id="circ-pct">0%</div><div class="att-pct-sub">PRESENT</div></div>
+              </div>
+              <div style="flex:1">
+                <div style="margin-bottom:8px">
+                  <div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:3px"><span style="color:var(--muted)">Present</span><span style="font-weight:600" id="ov-p">0 days</span></div>
+                  <div class="pbar"><div class="pbar-fill" id="pb1" style="width:0%"></div></div>
+                </div>
+                <div>
+                  <div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:3px"><span style="color:var(--muted)">Absent</span><span style="font-weight:600;color:var(--red)" id="ov-a">0 days</span></div>
+                  <div class="pbar"><div class="pbar-fill" id="pb2" style="width:0%;background:linear-gradient(90deg,#ef4444,#f87171)"></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-title">My Course</div>
+            <div style="background:#f5f3ff;border-radius:9px;padding:10px;margin-bottom:9px">
+              <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:15px;color:var(--purple)" id="course-name">—</div>
+              <div style="font-size:11px;color:var(--muted)" id="course-desc">—</div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:11px">
+              <div><div style="color:var(--muted);margin-bottom:2px">Batch</div><div style="font-weight:600" id="course-slot">—</div></div>
+              <div><div style="color:var(--muted);margin-bottom:2px">Status</div><div><span class="pill p-green">Active</span></div></div>
+              <div><div style="color:var(--muted);margin-bottom:2px">Student ID</div><div style="font-weight:600" id="course-id">—</div></div>
+              <div><div style="color:var(--muted);margin-bottom:2px">Fee Status</div><div id="fee-status-lbl">—</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">Recent Notifications</div>
+          <div id="dash-notifs"></div>
+        </div>
+      </div>
+
+      <!-- STUDENT ATTENDANCE -->
+      <div data-sec="s-attendance">
+        <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:17px;margin-bottom:14px">My Attendance</div>
+        <div class="g2">
+          <div class="card">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
+              <div class="card-title" style="margin:0">May 2026</div>
+            </div>
+            <div class="cal-grid">
+              <div class="cal-hd">S</div><div class="cal-hd">M</div><div class="cal-hd">T</div><div class="cal-hd">W</div><div class="cal-hd">T</div><div class="cal-hd">F</div><div class="cal-hd">S</div>
+              <div class="cal-cell cal-empty"></div><div class="cal-cell cal-empty"></div><div class="cal-cell cal-empty"></div><div class="cal-cell cal-present">1</div><div class="cal-cell cal-present">2</div><div class="cal-cell cal-absent">3</div><div class="cal-cell cal-empty">4</div>
+              <div class="cal-cell cal-empty">5</div><div class="cal-cell cal-present">6</div><div class="cal-cell cal-present">7</div><div class="cal-cell cal-absent">8</div><div class="cal-cell cal-present">9</div><div class="cal-cell cal-present">10</div><div class="cal-cell cal-empty">11</div>
+              <div class="cal-cell cal-empty">12</div><div class="cal-cell cal-today" id="cal-today">13</div><div class="cal-cell cal-empty">14</div><div class="cal-cell cal-empty">15</div><div class="cal-cell cal-empty">16</div><div class="cal-cell cal-empty">17</div><div class="cal-cell cal-empty">18</div>
+            </div>
+            <div style="display:flex;gap:10px;margin-top:10px;font-size:11px">
+              <span><span style="display:inline-block;width:9px;height:9px;border-radius:2px;background:#d1fae5;margin-right:3px"></span>Present</span>
+              <span><span style="display:inline-block;width:9px;height:9px;border-radius:2px;background:#fee2e2;margin-right:3px"></span>Absent</span>
+              <span><span style="display:inline-block;width:9px;height:9px;border-radius:2px;background:var(--blue);margin-right:3px"></span>Today</span>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-title">Mark Attendance</div>
+            <div style="font-size:12px;color:var(--muted);margin-bottom:10px">Tap the QR code or button below to mark today's attendance.</div>
+            <div class="qr-box" onclick="markQR()" id="qr-wrap">
+              <div class="qr-grid" id="qr-grid"></div>
+              <div style="font-size:12px;font-weight:600">Scan / Tap QR Code</div>
+              <div style="font-size:11px;color:var(--muted)">13 May 2026</div>
+            </div>
+            <div id="att-ok" style="display:none;background:#d1fae5;border:1px solid #6ee7b7;border-radius:9px;padding:12px;text-align:center;margin-top:10px">
+              <div style="font-size:18px;margin-bottom:4px">✅</div>
+              <div style="font-weight:600;font-size:13px;color:#065f46">Attendance Marked!</div>
+              <div style="font-size:11px;color:#047857">13 May 2026 • <span id="att-time"></span></div>
+            </div>
+            <div style="margin-top:12px;font-size:12px">Today's status: <span id="att-status-pill" class="pill p-amber">Not Marked</span></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">Attendance Log</div>
+          <div class="tbl-wrap">
+            <table>
+              <thead><tr><th>Date</th><th>Day</th><th>Time</th><th>Status</th><th>Method</th></tr></thead>
+              <tbody id="att-log-body">
+                <tr><td>10 May</td><td>Sat</td><td>10:03 AM</td><td><span class="pill p-green">Present</span></td><td><span class="pill p-blue">QR</span></td></tr>
+                <tr><td>09 May</td><td>Fri</td><td>10:05 AM</td><td><span class="pill p-green">Present</span></td><td><span class="pill p-purple">Manual</span></td></tr>
+                <tr><td>08 May</td><td>Thu</td><td>—</td><td><span class="pill p-red">Absent</span></td><td>—</td></tr>
+                <tr><td>07 May</td><td>Wed</td><td>10:01 AM</td><td><span class="pill p-green">Present</span></td><td><span class="pill p-blue">QR</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- STUDENT REPORTS -->
+      <div data-sec="s-reports">
+        <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:17px;margin-bottom:14px">My Reports</div>
+        <div class="g4">
+          <div class="stat s-blue"><div class="stat-num" id="r-present">0</div><div class="stat-lbl">This Month</div></div>
+          <div class="stat s-green"><div class="stat-num" id="r-pct">0%</div><div class="stat-lbl">Monthly %</div></div>
+          <div class="stat s-purple"><div class="stat-num" id="r-total">0</div><div class="stat-lbl">Total Present</div></div>
+          <div class="stat s-amber"><div class="stat-num" id="r-absent">0</div><div class="stat-lbl">Total Absent</div></div>
+        </div>
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+            <div class="card-title" style="margin:0">Monthly Performance</div>
+            <button class="btn-pri" style="font-size:11px;padding:6px 12px"><i class="ti ti-download"></i> PDF</button>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:9px">
+            <div><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px"><span>January</span><span style="font-weight:600">95%</span></div><div class="pbar"><div class="pbar-fill" style="width:95%"></div></div></div>
+            <div><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px"><span>February</span><span style="font-weight:600">92%</span></div><div class="pbar"><div class="pbar-fill" style="width:92%"></div></div></div>
+            <div><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px"><span>March</span><span style="font-weight:600">78%</span></div><div class="pbar"><div class="pbar-fill" style="width:78%"></div></div></div>
+            <div><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px"><span>April</span><span style="font-weight:600">85%</span></div><div class="pbar"><div class="pbar-fill" style="width:85%"></div></div></div>
+            <div><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px"><span>May (so far)</span><span style="font-weight:600" id="r-may-pct">0%</span></div><div class="pbar"><div class="pbar-fill" id="r-may-bar" style="width:0%"></div></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STUDENT PROFILE -->
+      <div data-sec="s-profile">
+        <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:17px;margin-bottom:14px">My Profile</div>
+        <div class="card">
+          <div style="display:flex;align-items:center;gap:14px;margin-bottom:14px">
+            <div id="prof-av" style="width:58px;height:58px;border-radius:14px;background:var(--grad);display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:800;font-size:20px;color:#fff">?</div>
+            <div>
+              <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:15px" id="prof-name">—</div>
+              <div style="font-size:12px;color:var(--muted)" id="prof-id">—</div>
+              <span class="pill p-green">Active</span>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:9px;font-size:12px" id="prof-details"></div>
+        </div>
+        <div class="card">
+          <div class="card-title">Student ID Card</div>
+          <div id="id-card" style="background:var(--grad);border-radius:12px;padding:14px;color:#fff;max-width:260px">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">
+              <div style="background:rgba(255,255,255,.2);border-radius:7px;width:28px;height:28px;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:800;font-size:10px">RI</div>
+              <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:11px">ROY INFOTECH</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px">
+              <div id="card-av" style="width:40px;height:40px;border-radius:9px;background:rgba(255,255,255,.3);display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:800;font-size:14px">?</div>
+              <div>
+                <div style="font-weight:700;font-size:13px" id="card-name">—</div>
+                <div style="font-size:11px;opacity:.8" id="card-course">—</div>
+                <div style="font-size:10px;opacity:.7;margin-top:1px" id="card-id">—</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STUDENT NOTIFICATIONS -->
+      <div data-sec="s-notifications">
+        <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:17px;margin-bottom:14px">Notifications</div>
+        <div id="student-notifs-list"></div>
+      </div>
+
+      <!-- ADMIN DASHBOARD -->
+      <div data-sec="a-dashboard">
+        <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:17px;margin-bottom:14px">Admin Overview</div>
+        <div class="g4">
+          <div class="stat s-blue"><div class="stat-num" id="ad-total">0</div><div class="stat-lbl">Total Students</div></div>
+          <div class="stat s-green"><div class="stat-num" id="ad-today">0</div><div class="stat-lbl">Today Present</div></div>
+          <div class="stat s-amber"><div class="stat-num" id="ad-pending-fee">0</div><div class="stat-lbl">Fee Pending</div></div>
+          <div class="stat s-purple"><div class="stat-num" id="ad-new">0</div><div class="stat-lbl">New Registrations</div></div>
+        </div>
+        <div class="card">
+          <div class="card-title">Recent Registrations</div>
+          <div id="recent-regs-list"></div>
+        </div>
+      </div>
+
+      <!-- ADMIN STUDENTS -->
+      <div data-sec="a-students">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;flex-wrap:wrap;gap:8px">
+          <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:17px">All Students</div>
+          <div style="display:flex;gap:7px;flex-wrap:wrap">
+            <input class="finput" id="search-inp" placeholder="Search name/email..." style="width:160px;padding:7px 10px;font-size:12px" oninput="filterStudents()">
+            <select class="fselect" id="filter-course" style="width:110px;padding:7px;font-size:12px" onchange="filterStudents()"><option value="">All Courses</option><option>ADCA</option><option>DCA</option><option>ADCA+</option><option>TALLY</option><option>DTP</option><option>HTML</option><option>CSS</option><option>JS</option><option>MIS</option><option>CYBERCAFE</option><option>TYPING</option><option>OTHER</option></select>
+          </div>
+        </div>
+        <div class="card">
+          <div class="tbl-wrap">
+            <table id="student-tbl">
+              <thead><tr><th>Student</th><th>Course</th><th>Batch</th><th>Mobile</th><th>Attendance</th><th>Fee</th><th>Actions</th></tr></thead>
+              <tbody id="student-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ADMIN ATTENDANCE -->
+      <div data-sec="a-attendance">
+        <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:17px;margin-bottom:14px">Attendance Records</div>
+        <div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap">
+          <input class="finput" type="date" value="2026-05-13" style="width:150px;font-size:12px;padding:7px 10px">
+          <select class="fselect" style="width:130px;font-size:12px;padding:7px"><option>All Courses</option><option>ADCA</option><option>DCA</option><option>TALLY</option></select>
+          <select class="fselect" style="width:120px;font-size:12px;padding:7px"><option>All Slots</option><option>09:00 AM</option><option>10:00 AM</option><option>11:00 AM</option></select>
+          <button class="btn-pri" style="font-size:11px;padding:7px 12px"><i class="ti ti-download"></i> Export</button>
+        </div>
+        <div class="card">
+          <div class="tbl-wrap">
+            <table>
+              <thead><tr><th>Student</th><th>Course</th><th>Slot</th><th>Date</th><th>Time</th><th>Status</th></tr></thead>
+              <tbody id="admin-att-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ADMIN FEES -->
+      <div data-sec="a-fees">
+        <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:17px;margin-bottom:14px">Fee Manager</div>
+        <div class="g4">
+          <div class="stat s-green"><div class="stat-num">₹48K</div><div class="stat-lbl">Collected</div></div>
+          <div class="stat s-red"><div class="stat-num" id="fee-pending-amt">₹0</div><div class="stat-lbl">Pending</div></div>
+          <div class="stat s-amber"><div class="stat-num" id="fee-due-count">0</div><div class="stat-lbl">Due This Month</div></div>
+          <div class="stat s-purple"><div class="stat-num" id="fee-overdue-count">0</div><div class="stat-lbl">Overdue</div></div>
+        </div>
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+            <div class="card-title" style="margin:0">Fee Status</div>
+            <button class="btn-pri" style="font-size:11px;padding:6px 12px" onclick="sendAllReminders()"><i class="ti ti-send"></i> Send All Reminders</button>
+          </div>
+          <div class="tbl-wrap">
+            <table>
+              <thead><tr><th>Student</th><th>Course</th><th>Amount</th><th>Due</th><th>Status</th><th>Action</th></tr></thead>
+              <tbody id="fee-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ADMIN NOTIFY -->
+      <div data-sec="a-notify">
+        <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:17px;margin-bottom:14px">Send Notification</div>
+        <div class="card">
+          <div class="frow"><label class="flabel">Type</label>
+            <select class="fselect" id="n-type"><option>Fee Reminder</option><option>Attendance Alert</option><option>Holiday Notice</option><option>Course Update</option><option>Exam Info</option><option>Custom</option></select>
+          </div>
+          <div class="frow"><label class="flabel">Send To</label>
+            <select class="fselect" id="n-to"><option>All Students</option><option>ADCA Batch</option><option>DCA Batch</option><option>TALLY Batch</option><option>10:00 AM Slot</option></select>
+          </div>
+          <div class="frow"><label class="flabel">Title</label><input class="finput" id="n-title" placeholder="Notification title"></div>
+          <div class="frow"><label class="flabel">Message</label><textarea class="finput" id="n-msg" rows="3" placeholder="Type message..." style="resize:vertical"></textarea></div>
+          <button class="btn-pri" onclick="sendNotif()"><i class="ti ti-speakerphone"></i> Send Push Notification</button>
+          <div id="notif-sent" style="display:none;margin-top:10px;background:#d1fae5;border-radius:8px;padding:8px 12px;font-size:12px;color:#065f46">Notification sent successfully to all students!</div>
+        </div>
+      </div>
+
+      <!-- ADMIN PENDING APPROVALS -->
+      <div data-sec="a-pending">
+        <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:17px;margin-bottom:14px">Pending Approvals</div>
+        <div id="pending-list"></div>
+        <div id="no-pending" style="display:none;text-align:center;padding:30px;color:var(--muted);font-size:13px">No pending registrations</div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- STUDENT DETAIL MODAL (admin) -->
+<div id="student-modal" style="display:none;position:absolute;inset:0;z-index:100">
+  <div class="overlay">
+    <div class="modal">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+        <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:15px">Student Details</div>
+        <button class="btn-out btn-sm" onclick="closeModal()"><i class="ti ti-x"></i></button>
+      </div>
+      <div id="modal-content"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+var DB = {
+  students: [
+    {id:'RI-2026-0001',name:'Priya Sharma',father:'Suresh Sharma',mobile:'9812345678',email:'priya@gmail.com',dob:'2005-03-12',gender:'Female',course:'DCA',slot:'11:00 AM',address:'456 Park Road, Gaya, Bihar',password:'priya123',present:24,absent:1,feeStatus:'Paid',feeAmt:1000,approved:true},
+    {id:'RI-2026-0002',name:'Arjun Mishra',father:'Vinod Mishra',mobile:'9823456789',email:'arjun@gmail.com',dob:'2004-07-20',gender:'Male',course:'TALLY',slot:'02:00 PM',address:'789 MG Road, Gaya, Bihar',password:'arjun123',present:18,absent:7,feeStatus:'Overdue',feeAmt:800,approved:true},
+    {id:'RI-2026-0003',name:'Sunita Gupta',father:'Mohan Gupta',mobile:'9834567890',email:'sunita@gmail.com',dob:'2006-01-05',gender:'Female',course:'ADCA+',slot:'09:00 AM',address:'12 Station Rd, Gaya, Bihar',password:'sunita123',present:23,absent:2,feeStatus:'Paid',feeAmt:1500,approved:true}
+  ],
+  notifications: [
+    {type:'amber',icon:'ti-alert-circle',title:'Fee Reminder',msg:'Monthly fee due on 15th May 2026',time:'Today'},
+    {type:'blue',icon:'ti-info-circle',title:'Holiday Notice',msg:'Institute closed on 20th May (Exam day)',time:'Yesterday'},
+    {type:'green',icon:'ti-certificate',title:'Course Update',msg:'Tally Advanced batch starts June 1st',time:'2 days ago'}
+  ],
+  pendingRegs: []
+};
+
+var ADMIN = {email:'admin@royinfotech.in',password:'admin123'};
+var currentUser = null;
+var isAdmin = false;
+var attMarkedToday = false;
+var loginMode = 'student';
+var idCounter = 4;
+
+function initQR(){
+  var g = document.getElementById('qr-grid');
+  if(!g) return;
+  var pat=[1,1,1,0,1,1,1,1,0,0,0,1,0,1,1,0,1,0,0,0,1,1,1,1,0,1,1,1,0,1,0,1,0,1,0,0,0,1,0,1,0,1,0,0,0,1,0,1,0];
+  g.innerHTML=pat.map(b=>'<div class="qr-px" style="background:'+(b?'#1a1f36':'#fff')+'"></div>').join('');
+}
+
+function initials(name){return name?name.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase():'??'}
+function avatarColor(i){var colors=['linear-gradient(135deg,#1a73e8,#4f98f0)','linear-gradient(135deg,#10b981,#34d399)','linear-gradient(135deg,#f59e0b,#fbbf24)','linear-gradient(135deg,#6c47ff,#a78bfa)','linear-gradient(135deg,#ef4444,#f87171)'];return colors[i%colors.length]}
+function pct(s){var t=s.present+s.absent;return t?Math.round(s.present/t*100):0}
+function feeColor(f){return f==='Paid'?'p-green':f==='Overdue'?'p-red':'p-amber'}
+function courseColor(c){var m={ADCA:'p-purple','ADCA+':'p-purple',DCA:'p-blue',TALLY:'p-amber',DTP:'p-blue',HTML:'p-green',CSS:'p-green',JS:'p-amber',MIS:'p-blue',CYBERCAFE:'p-gray',TYPING:'p-gray',OTHER:'p-gray'};return m[c]||'p-gray'}
+
+function setScreen(id){
+  ['scr-splash','scr-login','scr-reg','scr-app'].forEach(s=>{
+    var el=document.getElementById(s);
+    el.classList.remove('show','flex-show');
+  });
+  var t=document.getElementById(id);
+  if(t) t.classList.add('show');
+}
+
+function setLTab(m){
+  loginMode=m;
+  var tabs=document.querySelectorAll('#ltabs .tab');
+  tabs[0].classList.toggle('active',m==='student');
+  tabs[1].classList.toggle('active',m==='admin');
+}
+function goReg(){setScreen('scr-reg')}
+function goLogin(){setScreen('scr-login')}
+function doLogout(){currentUser=null;isAdmin=false;attMarkedToday=false;setScreen('scr-login')}
+
+function doLogin(){
+  var email=(document.getElementById('li-email').value||'').trim().toLowerCase();
+  var pass=(document.getElementById('li-pass').value||'').trim();
+  var err=document.getElementById('login-err');
+  err.style.display='none';
+  if(!email||!pass){showErr(err,'Please enter email and password.');return;}
+  if(loginMode==='admin'){
+    if(email===ADMIN.email.toLowerCase()&&pass===ADMIN.password){
+      isAdmin=true;currentUser={name:'Admin',email:ADMIN.email};
+      launchApp();
+    } else {showErr(err,'Invalid admin credentials.');}
+    return;
+  }
+  var found=DB.students.find(s=>s.email.toLowerCase()===email&&s.password===pass);
+  if(!found){
+    var pend=DB.pendingRegs.find(s=>s.email.toLowerCase()===email&&s.password===pass);
+    if(pend){showErr(err,'Your registration is pending admin approval.');return;}
+    showErr(err,'Email or password is incorrect. Please register first.');
+    return;
+  }
+  if(!found.approved){showErr(err,'Your account is pending admin approval.');return;}
+  isAdmin=false;currentUser=found;launchApp();
+}
+
+function showErr(el,msg){el.textContent=msg;el.style.display='block';}
+
+function doRegister(){
+  var name=document.getElementById('r-name').value.trim();
+  var father=document.getElementById('r-father').value.trim();
+  var mobile=document.getElementById('r-mobile').value.trim();
+  var email=document.getElementById('r-email').value.trim().toLowerCase();
+  var dob=document.getElementById('r-dob').value;
+  var gender=document.getElementById('r-gender').value;
+  var course=document.getElementById('r-course').value;
+  var slot=document.getElementById('r-slot').value;
+  var addr=document.getElementById('r-addr').value.trim();
+  var pass=document.getElementById('r-pass').value;
+  var pass2=document.getElementById('r-pass2').value;
+  var err=document.getElementById('reg-err');
+  var ok=document.getElementById('reg-ok');
+  err.style.display='none';ok.style.display='none';
+  if(!name||!email||!mobile||!course||!slot||!pass){showErr(err,'Please fill all required (*) fields.');return;}
+  if(pass!==pass2){showErr(err,'Passwords do not match.');return;}
+  if(DB.students.find(s=>s.email.toLowerCase()===email)||DB.pendingRegs.find(s=>s.email.toLowerCase()===email)){
+    showErr(err,'This email is already registered.');return;
+  }
+  var newId='RI-2026-00'+String(idCounter).padStart(2,'0');
+  idCounter++;
+  var student={id:newId,name,father,mobile,email,dob,gender,course,slot,address:addr,password:pass,present:0,absent:0,feeStatus:'Pending',feeAmt:course==='ADCA'||course==='ADCA+'?1200:course==='DCA'?1000:800,approved:false,regDate:'13 May 2026'};
+  DB.pendingRegs.push(student);
+  updatePendingBadge();
+  ok.textContent='Registration submitted! ID: '+newId+'. Awaiting admin approval. You can login after approval.';
+  ok.style.display='block';
+  ['r-name','r-father','r-mobile','r-email','r-dob','r-addr','r-pass','r-pass2'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('r-gender').value='';
+  document.getElementById('r-course').value='';
+  document.getElementById('r-slot').value='';
+}
+
+function updatePendingBadge(){
+  var n=DB.pendingRegs.length;
+  document.getElementById('pending-cnt').textContent=n;
+  document.getElementById('pending-cnt').style.display=n>0?'':'none';
+}
+
+function launchApp(){
+  setScreen('scr-app');
+  document.getElementById('mode-lbl').textContent=isAdmin?'Admin Mode':'Student Mode';
+  document.getElementById('admin-nav').style.display=isAdmin?'block':'none';
+  if(isAdmin){
+    loadAdminData();
+    showSec('a-dashboard');
+  } else {
+    loadStudentData();
+    showSec('s-dashboard');
+  }
+  initQR();
+}
+
+function loadStudentData(){
+  var s=currentUser;
+  var p=s.present, ab=s.absent, total=p+ab, pc=total?Math.round(p/total*100):0;
+  document.getElementById('dash-greet').textContent='Good Morning, '+s.name.split(' ')[0]+'!';
+  document.getElementById('dash-sub').textContent=s.course+' • '+s.slot+' Batch';
+  document.getElementById('d-present').textContent=p;
+  document.getElementById('d-absent').textContent=ab;
+  document.getElementById('d-pct').textContent=pc+'%';
+  document.getElementById('d-total').textContent=total;
+  document.getElementById('circ-pct').textContent=pc+'%';
+  document.getElementById('att-ring').setAttribute('stroke-dasharray',Math.round(pc/100*226)+' 226');
+  document.getElementById('ov-p').textContent=p+' days';
+  document.getElementById('ov-a').textContent=ab+' days';
+  document.getElementById('pb1').style.width=pc+'%';
+  document.getElementById('pb2').style.width=(100-pc)+'%';
+  document.getElementById('course-name').textContent=s.course;
+  document.getElementById('course-desc').textContent='Course at ROY INFOTECH';
+  document.getElementById('course-slot').textContent=s.slot;
+  document.getElementById('course-id').textContent=s.id;
+  document.getElementById('fee-status-lbl').innerHTML='<span class="pill '+feeColor(s.feeStatus)+'">'+s.feeStatus+'</span>';
+  if(s.feeStatus!=='Paid'){
+    document.getElementById('fee-alert-box').style.display='flex';
+    document.getElementById('fee-alert-txt').textContent='Monthly fee of ₹'+s.feeAmt+' is due. Please pay to avoid suspension.';
+  }
+  var initl=initials(s.name);
+  document.getElementById('prof-av').textContent=initl;
+  document.getElementById('card-av').textContent=initl;
+  document.getElementById('prof-name').textContent=s.name;
+  document.getElementById('prof-id').textContent='Student ID: '+s.id;
+  document.getElementById('card-name').textContent=s.name;
+  document.getElementById('card-course').textContent=s.course+' • '+s.slot;
+  document.getElementById('card-id').textContent='ID: '+s.id;
+  document.getElementById('prof-details').innerHTML=[
+    ['Father Name',s.father],['Mobile',s.mobile],
+    ['Email',s.email],['Date of Birth',s.dob||'—'],
+    ['Course',s.course],['Batch Slot',s.slot],
+    ['Address',s.address||'—','span-2']
+  ].map(f=>'<div'+(f[2]?' style="grid-column:span 2"':'')+'><div style="color:var(--muted);margin-bottom:2px;font-size:11px">'+f[0]+'</div><div style="font-weight:600;font-size:12px">'+f[1]+'</div></div>').join('');
+  document.getElementById('r-present').textContent=p;
+  document.getElementById('r-pct').textContent=pc+'%';
+  document.getElementById('r-total').textContent=p;
+  document.getElementById('r-absent').textContent=ab;
+  document.getElementById('r-may-pct').textContent=pc+'%';
+  document.getElementById('r-may-bar').style.width=pc+'%';
+  var notifHTML=DB.notifications.map(n=>'<div class="notif-item"><div class="notif-ico" style="background:'+(n.type==='amber'?'#fef3c7':n.type==='blue'?'#dbeafe':'#d1fae5')+';color:var(--'+n.type+')"><i class="ti '+n.icon+'"></i></div><div><div style="font-size:12px;font-weight:600">'+n.title+'</div><div style="font-size:11px;color:var(--muted)">'+n.msg+'</div></div><div style="margin-left:auto;font-size:10px;color:var(--muted)">'+n.time+'</div></div>').join('');
+  document.getElementById('dash-notifs').innerHTML=notifHTML;
+  document.getElementById('student-notifs-list').innerHTML=notifHTML;
+}
+
+function loadAdminData(){
+  var all=DB.students;
+  document.getElementById('ad-total').textContent=all.length;
+  document.getElementById('ad-today').textContent=all.filter(s=>pct(s)>80).length;
+  document.getElementById('ad-pending-fee').textContent=all.filter(s=>s.feeStatus!=='Paid').length;
+  document.getElementById('ad-new').textContent=DB.pendingRegs.length;
+  updatePendingBadge();
+  renderStudentTable(all);
+  renderFeeTable(all);
+  renderAdminAtt(all);
+  renderPendingList();
+  var recentHTML=DB.pendingRegs.slice(-3).reverse().map(s=>'<div style="display:flex;align-items:center;gap:10px;padding:9px;background:#fffbeb;border:1px solid #fde68a;border-radius:9px;margin-bottom:7px"><div class="av" style="background:var(--grad)">'+initials(s.name)+'</div><div><div style="font-size:12px;font-weight:600">'+s.name+'</div><div style="font-size:11px;color:var(--muted)">'+s.course+' • '+s.slot+'</div></div><span class="pill p-amber" style="margin-left:auto">Pending</span><button class="btn-out btn-sm" onclick="approveStudent(\''+s.email+'\')">Approve</button></div>').join('');
+  document.getElementById('recent-regs-list').innerHTML=recentHTML||'<div style="color:var(--muted);font-size:12px;padding:10px">No pending registrations</div>';
+}
+
+function renderStudentTable(list){
+  var html=list.map((s,i)=>'<tr><td><div style="display:flex;align-items:center;gap:8px"><div class="av" style="background:'+avatarColor(i)+'">'+initials(s.name)+'</div><div><div style="font-size:12px;font-weight:600">'+s.name+'</div><div style="font-size:10px;color:var(--muted)">'+s.id+'</div></div></div></td><td><span class="pill '+courseColor(s.course)+'">'+s.course+'</span></td><td style="font-size:12px">'+s.slot+'</td><td style="font-size:12px">'+s.mobile+'</td><td style="font-size:12px;font-weight:600;color:'+(pct(s)>=80?'var(--green)':pct(s)>=60?'var(--amber)':'var(--red)')+'">'+pct(s)+'%</td><td><span class="pill '+feeColor(s.feeStatus)+'">'+s.feeStatus+'</span></td><td><button class="btn-out btn-sm" onclick="viewStudent(\''+s.id+'\')">View</button></td></tr>').join('');
+  document.getElementById('student-tbody').innerHTML=html||'<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:20px">No students found</td></tr>';
+}
+
+function filterStudents(){
+  var q=(document.getElementById('search-inp').value||'').toLowerCase();
+  var c=document.getElementById('filter-course').value;
+  var list=DB.students.filter(s=>{
+    var match=!q||(s.name.toLowerCase().includes(q)||s.email.toLowerCase().includes(q)||s.id.toLowerCase().includes(q));
+    var cmatch=!c||s.course===c;
+    return match&&cmatch;
+  });
+  renderStudentTable(list);
+}
+
+function renderFeeTable(list){
+  var html=list.map(s=>'<tr><td style="font-size:12px">'+s.name+'</td><td><span class="pill '+courseColor(s.course)+'">'+s.course+'</span></td><td style="font-size:12px">₹'+s.feeAmt+'</td><td style="font-size:12px">15 May</td><td><span class="pill '+feeColor(s.feeStatus)+'">'+s.feeStatus+'</span></td><td>'+(s.feeStatus!=='Paid'?'<button class="btn-out btn-sm" onclick="sendRemind(\''+s.name+'\')">Remind</button>':'<span style="font-size:11px;color:var(--green)">✓ Done</span>')+'</td></tr>').join('');
+  document.getElementById('fee-tbody').innerHTML=html;
+  document.getElementById('fee-pending-amt').textContent='₹'+list.filter(s=>s.feeStatus!=='Paid').reduce((a,s)=>a+s.feeAmt,0);
+  document.getElementById('fee-due-count').textContent=list.filter(s=>s.feeStatus==='Pending').length;
+  document.getElementById('fee-overdue-count').textContent=list.filter(s=>s.feeStatus==='Overdue').length;
+}
+
+function renderAdminAtt(list){
+  var html=list.map(s=>'<tr><td style="font-size:12px">'+s.name+'</td><td><span class="pill '+courseColor(s.course)+'">'+s.course+'</span></td><td style="font-size:12px">'+s.slot+'</td><td style="font-size:12px">13 May 2026</td><td style="font-size:12px">'+(s.present>22?'10:02 AM':'—')+'</td><td><span class="pill '+(s.present>22?'p-green':'p-red')+'">'+(s.present>22?'Present':'Absent')+'</span></td></tr>').join('');
+  document.getElementById('admin-att-body').innerHTML=html;
+}
+
+function renderPendingList(){
+  var list=DB.pendingRegs;
+  if(list.length===0){
+    document.getElementById('no-pending').style.display='block';
+    document.getElementById('pending-list').innerHTML='';
+    return;
+  }
+  document.getElementById('no-pending').style.display='none';
+  document.getElementById('pending-list').innerHTML=list.map(s=>'<div class="card" style="margin-bottom:10px"><div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px"><div style="display:flex;align-items:center;gap:10px"><div class="av" style="background:var(--grad)">'+initials(s.name)+'</div><div><div style="font-size:13px;font-weight:600">'+s.name+'</div><div style="font-size:11px;color:var(--muted)">'+s.email+' • '+s.mobile+'</div><div style="font-size:11px;color:var(--muted)">'+s.course+' • '+s.slot+'</div><div style="font-size:10px;color:var(--blue)">Reg ID: '+s.id+'</div></div></div><div style="display:flex;gap:7px"><button class="btn-pri" style="font-size:11px;padding:6px 12px;background:linear-gradient(135deg,#10b981,#34d399)" onclick="approveStudent(\''+s.email+'\')"><i class="ti ti-check"></i> Approve</button><button class="btn-out btn-sm" style="border-color:var(--red);color:var(--red)" onclick="rejectStudent(\''+s.email+'\')"><i class="ti ti-x"></i> Reject</button></div></div></div>').join('');
+}
+
+function approveStudent(email){
+  var idx=DB.pendingRegs.findIndex(s=>s.email===email);
+  if(idx===-1) return;
+  var s=DB.pendingRegs[idx];
+  s.approved=true;
+  DB.students.push(s);
+  DB.pendingRegs.splice(idx,1);
+  loadAdminData();
+  alert('Student "'+s.name+'" approved! They can now login with: '+s.email);
+}
+
+function rejectStudent(email){
+  var idx=DB.pendingRegs.findIndex(s=>s.email===email);
+  if(idx>-1){var n=DB.pendingRegs[idx].name;DB.pendingRegs.splice(idx,1);loadAdminData();alert('Registration for "'+n+'" has been rejected.');}
+}
+
+function viewStudent(id){
+  var s=DB.students.find(s=>s.id===id);
+  if(!s) return;
+  var pc=pct(s);
+  document.getElementById('modal-content').innerHTML='<div style="display:flex;align-items:center;gap:12px;margin-bottom:14px"><div class="av" style="width:46px;height:46px;font-size:15px;border-radius:12px;background:var(--grad)">'+initials(s.name)+'</div><div><div style="font-family:\'Syne\',sans-serif;font-weight:700;font-size:14px">'+s.name+'</div><div style="font-size:11px;color:var(--muted)">'+s.id+' • '+s.course+' • '+s.slot+'</div></div></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:12px;margin-bottom:12px"><div><div style="color:var(--muted);font-size:10px">Mobile</div><div style="font-weight:600">'+s.mobile+'</div></div><div><div style="color:var(--muted);font-size:10px">Email</div><div style="font-weight:600">'+s.email+'</div></div><div><div style="color:var(--muted);font-size:10px">Attendance</div><div style="font-weight:600;color:'+(pc>=80?'var(--green)':pc>=60?'var(--amber)':'var(--red)')+'">'+pc+'% ('+s.present+'P / '+s.absent+'A)</div></div><div><div style="color:var(--muted);font-size:10px">Fee</div><div><span class="pill '+feeColor(s.feeStatus)+'">'+s.feeStatus+'</span></div></div><div style="grid-column:span 2"><div style="color:var(--muted);font-size:10px">Address</div><div style="font-weight:600">'+s.address+'</div></div></div><div style="display:flex;gap:7px"><button class="btn-pri" style="font-size:11px;padding:6px 12px" onclick="sendRemind(\''+s.name+'\')"><i class="ti ti-send"></i> Send Reminder</button><button class="btn-out btn-sm" onclick="closeModal()">Close</button></div>';
+  document.getElementById('student-modal').style.display='block';
+}
+function closeModal(){document.getElementById('student-modal').style.display='none';}
+
+function sendRemind(name){alert('Fee reminder sent to '+name+'!');}
+function sendAllReminders(){alert('Fee reminders sent to all pending/overdue students!');}
+function sendNotif(){
+  var t=document.getElementById('n-title').value;
+  var m=document.getElementById('n-msg').value;
+  if(!t||!m){alert('Please fill title and message.');return;}
+  DB.notifications.unshift({type:'blue',icon:'ti-speakerphone',title:t,msg:m,time:'Just now'});
+  document.getElementById('notif-sent').style.display='block';
+  setTimeout(()=>{document.getElementById('notif-sent').style.display='none';},3000);
+  document.getElementById('n-title').value='';
+  document.getElementById('n-msg').value='';
+}
+
+function markAttendance(){
+  if(attMarkedToday){alert('Attendance already marked for today!');return;}
+  doMarkAtt();
+}
+function markQR(){
+  if(attMarkedToday){document.getElementById('att-ok').style.display='block';return;}
+  doMarkAtt();
+}
+function doMarkAtt(){
+  attMarkedToday=true;
+  currentUser.present++;
+  var now=new Date();
+  var t=now.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'});
+  document.getElementById('att-ok').style.display='block';
+  document.getElementById('att-time').textContent=t;
+  document.getElementById('att-status-pill').className='pill p-green';
+  document.getElementById('att-status-pill').textContent='Present';
+  document.getElementById('att-main-btn').innerHTML='<i class="ti ti-check"></i> Marked ✓';
+  document.getElementById('att-main-btn').style.opacity='0.6';
+  document.getElementById('att-main-btn').disabled=true;
+  document.getElementById('cal-today').className='cal-cell cal-present';
+  loadStudentData();
+}
+
+function showSec(id){
+  document.querySelectorAll('[data-sec]').forEach(s=>s.classList.remove('active'));
+  var el=document.querySelector('[data-sec="'+id+'"]');
+  if(el) el.classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  var nav=document.getElementById('nav-'+id);
+  if(nav) nav.classList.add('active');
+  if(id==='a-pending') renderPendingList();
+  if(id==='a-students') renderStudentTable(DB.students);
+  if(id==='a-fees') renderFeeTable(DB.students);
+}
+
+setTimeout(function(){
+  setScreen('scr-login');
+  initQR();
+},2500);
+</script>
